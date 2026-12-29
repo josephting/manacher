@@ -89,14 +89,38 @@ describe('processString()', () => {
     expect(Array.isArray(processString('foo', '|'))).toBeTruthy()
   })
 
-  it('should return empty array if string is empty', () => {
-    expect(processString('', '|')).toMatchObject([0])
+  it('should return a single zero length for the empty string', () => {
+    expect(processString('', '|')).toEqual([0])
   })
 })
 
 describe('longestPalindrome()', () => {
-  it('should return string', () => {
-    expect(typeof longestPalindrome('foo')).toBe('string')
+  it('should handle empty and single-character inputs', () => {
+    expect(longestPalindrome('')).toBe('')
+    expect(longestPalindrome('Z')).toBe('Z')
+  })
+
+  it('should find even-length palindromes at either boundary and in the middle', () => {
+    expect(longestPalindrome('noonxyz')).toBe('noon')
+    expect(longestPalindrome('xyznoon')).toBe('noon')
+    expect(longestPalindrome('cbbd')).toBe('bb')
+  })
+
+  it('should find the longest of several overlapping palindromes', () => {
+    expect(longestPalindrome('banana')).toBe('anana')
+    expect(longestPalindrome('xaaaaay')).toBe('aaaaa')
+  })
+
+  it('should return the first match when the longest lengths tie', () => {
+    expect(longestPalindrome('babad')).toBe('bab')
+  })
+
+  it('should match without regard to case and preserve the original text', () => {
+    expect(longestPalindrome('xRaceCarz')).toBe('RaceCar')
+  })
+
+  it('should support a custom delimiter when the input contains pipes', () => {
+    expect(longestPalindrome('x|y|x', '#')).toBe('x|y|x')
   })
 
   it('should return correct answer', () => {
